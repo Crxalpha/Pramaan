@@ -7,11 +7,11 @@ import streamlit as st
 from database import init_db, register_batch
 from qr_utils import qr_image
 from seed import SAMPLES
-from ui import setup
+from ui import hero, setup
 
 words = setup()
 init_db()
-st.title("Pramaan · " + words["manufacturer"])
+hero(words["manufacturer"])
 
 # Only fictional names can be selected for this practice demo.
 with st.form("batch_form"):
