@@ -1,3 +1,5 @@
 streamlit
 qrcode[pil]
 pytest
+opencv-python-headless
+numpy
