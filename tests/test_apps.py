@@ -34,6 +34,9 @@ def test_manufacturer_to_consumer(tmp_path, monkeypatch):
     screen.file_uploader = lambda *args, **kwargs: None
     screen.write = lambda *args: None
     monkeypatch.setitem(sys.modules, "streamlit", screen)
+    live_scanner = ModuleType("live_scanner")
+    live_scanner.live_scan = lambda words: None
+    monkeypatch.setitem(sys.modules, "live_scanner", live_scanner)
     # ui imports Streamlit once, so load it against this stand-in.
     monkeypatch.delitem(sys.modules, "ui", raising=False)
     root = Path(__file__).resolve().parent.parent

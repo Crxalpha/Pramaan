@@ -2,6 +2,7 @@
 import streamlit as st
 
 from database import demo_change, init_db
+from live_scanner import live_scan
 from qr_scanner import ScannerUnavailable, decode_serial
 from status import SAMPLE_CITIES, verify
 from ui import hero, result_card, setup
@@ -24,8 +25,15 @@ def show_verification(serial):
 
 with scan_tab:
     st.write(words["hint"])
-    photo = st.camera_input(words["camera"], key="qr_camera")
-    upload = st.file_uploader(words["upload"], type=["png", "jpg", "jpeg"], key="qr_upload")
+    live_serial = live_scan(words)
+    if live_serial:
+        st.write(words["read"] + ": " + live_serial)
+        if st.button(words["verify"], key="verify_live"):
+            show_verification(live_serial)
+    # Keep photo options tucked away until someone needs them.
+    with st.expander(words["upload"]):
+        photo = st.camera_input(words["camera"], key="qr_camera")
+        upload = st.file_uploader(words["upload"], type=["png", "jpg", "jpeg"], key="qr_upload")
     # An uploaded image takes priority if both inputs have a value.
     image = upload if upload is not None else photo
     if image is not None:

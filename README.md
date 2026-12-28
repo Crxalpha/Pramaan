@@ -53,11 +53,25 @@ python -m streamlit run consumer.py --server.port 8502
 
 Open `http://localhost:8501` and `http://localhost:8502` in your browser. Keep both terminals open. Press Ctrl+C in each terminal to stop its app.
 
+## Scan a QR
+
+The consumer screen offers a live scanner, a photo scanner and manual ID entry.
+The live scanner uses the browser's built-in `BarcodeDetector` when available.
+It requires camera permission and a secure context such as `localhost` or HTTPS.
+Browser support varies. A phone opening a laptop's plain HTTP Wi-Fi address may
+not be allowed to use the live camera. In that case, take a photo with the
+phone camera and upload it, or use **Enter ID**.
+
+Photo decoding uses OpenCV on the laptop. Install the updated requirements
+before the demo. The photo is sent to your local Streamlit server for decoding.
+Live scanning runs in the browser. Neither method calls an online QR service.
+After a QR is read, press Verify to record one verification.
+
 ## Try the demo
 
 1. In the manufacturer app, choose a sample maker and medicine, enter a new batch number and register a strip.
 2. Download its QR image. The QR contains the serial, which is also printed below it.
-3. In the consumer app, choose a language and a sample city. Type the serial and press Verify.
+3. In the consumer app, choose a language and a sample city. Scan the QR, upload its photo, or enter the serial. Press Verify.
 4. Open **Demo mode** in the consumer sidebar. Change a batch field or simulate 30 scans, then verify again. Changing a batch affects every strip in that batch. Use a separate batch for this demonstration.
 
 ## Use a phone on the same Wi-Fi
@@ -81,6 +95,9 @@ Both devices must be on the same network. If it does not load, check that the ne
 | `database.py` | Create and read the shared `pramaan.db` SQLite file. |
 | `status.py` | Check the hash, expiry and scan activity in order. |
 | `qr_utils.py` | Create a PNG with the serial under the QR. |
+| `qr_scanner.py` | Decode QR photos locally with OpenCV. |
+| `live_scanner.py`, `live_camera/` | Run the browser's live camera scanner. |
+| `scan_languages.py` | Store draft translations for scanner labels. |
 | `languages.py` | Store local translations for English and the 22 scheduled languages. |
 | `ui.py` | Share page styling and the result card. |
 | `seed.py` | Add three fictional makers and six fictional medicines. |
